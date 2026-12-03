@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>shivermetimbers homelab map (public overview)</title>
+<title>Homelab map (public overview)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,12 +186,12 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 
 <div class="wrap">
   <header class="titleblock">
-    <div><h1>shivermetimbers homelab map</h1></div>
+    <div><h1>Homelab map</h1></div>
     <div><span class="k">Host</span><span class="v">Debian 13 · rootless Podman</span></div>
     <div><span class="k">LAN</span><span class="v">private</span></div>
     <div><span class="k">Tailscale</span><span class="v">private</span></div>
     <div><span class="k">Domain</span><span class="v">internal only</span></div>
-    <div><span class="k">State</span><span class="v">2026-12-02 · 26 containers (24 on)</span></div>
+    <div><span class="k">State</span><span class="v">2026-12 · running</span></div>
   </header>
 
   <div class="toolbar">
@@ -200,7 +200,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
   </div>
 
   <div class="main">
-    <div><div class="sheet" id="sheet"><svg id="map" viewBox="0 0 1240 1210" role="img" aria-label="Plan of the homelab: networks drawn as rooms, modules as numbered fixtures, flows as routes"></svg></div><p class="panhint">Drag the plan sideways to pan. Tap a module for details.</p></div>
+    <div><div class="sheet" id="sheet"><svg id="map" viewBox="0 0 1240 842" role="img" aria-label="Plan of the homelab: networks drawn as rooms, modules as numbered fixtures, flows as routes"></svg></div><p class="panhint">Drag the plan sideways to pan. Tap a module for details.</p></div>
     <aside class="side" id="side" aria-live="polite" data-state="overview"></aside>
   </div>
 
@@ -209,7 +209,6 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
     <span><svg width="34" height="14"><rect x="1" y="2" width="32" height="10" fill="var(--rt-host)" stroke="var(--wall)" stroke-width="1.3"/></svg>host layer, not a network</span>
     <span><svg width="26" height="18"><line x1="0" y1="2" x2="26" y2="2" stroke="var(--wall)" stroke-width="3.2"/><line x1="3" y1="2" x2="23" y2="2" stroke="var(--paper)" stroke-width="5.5"/><path d="M3,2 L3,17 M3,17 A15 15 0 0 0 18,2" fill="none" stroke="var(--ink2)" stroke-width="1.1"/></svg>door: an allowed crossing between networks</span>
     <span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" fill="var(--fix)" stroke="var(--fix-line)" stroke-dasharray="5 3"/></svg>outside the laptop</span>
-    <span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" fill="var(--fix)" stroke="var(--edge)" stroke-dasharray="2 3"/></svg>prepared, off (4K)</span>
     <span><svg width="26" height="12"><text x="0" y="10" font-family="Barlow Semi Condensed, sans-serif" font-weight="700" font-size="11" letter-spacing=".8" fill="var(--title)">SSO</text></svg>behind Authelia single sign-on</span>
     <span><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--route)" stroke-width="2.5"/></svg>active route (flow or selection); the flow is told apart by its dash pattern</span>
   </div>
@@ -235,12 +234,10 @@ const ZONES = [
   {id:"entry", label:"Entry", cidr:"DNS and HTTPS entry point", x:200,y:132,w:850,h:84},
   {id:"ops", label:"ops network", cidr:"isolated subnet · rootless Podman", x:200,y:230,w:850,h:198},
   {id:"media", label:"media network", cidr:"isolated subnet · rootless Podman", x:200,y:442,w:850,h:110},
-  {id:"arr", label:"arr network", cidr:"isolated subnet · rootless Podman", x:200,y:566,w:850,h:190},
-  {id:"vpn", label:"vpn network", cidr:"isolated subnet · VPN-only egress", x:200,y:770,w:850,h:150},
-  {id:"vault", label:"vault network + mail (pasta)", cidr:"isolated subnet · mail relay only", x:200,y:934,w:300,h:150},
-  {id:"files", label:"files network", cidr:"isolated subnet · proxy and mail relay only", x:514,y:934,w:536,h:110},
-  {id:"notes", label:"notes network", cidr:"isolated subnet · mail relay only", x:514,y:1058,w:536,h:110},
-  {id:"git", label:"git network", cidr:"isolated subnet · HTTPS and mail relay out", x:200,y:1098,w:300,h:92},
+  {id:"vault", label:"vault network + mail (pasta)", cidr:"isolated subnet · mail relay only", x:200,y:566,w:300,h:150},
+  {id:"files", label:"files network", cidr:"isolated subnet · proxy and mail relay only", x:514,y:566,w:536,h:110},
+  {id:"notes", label:"notes network", cidr:"isolated subnet · mail relay only", x:514,y:690,w:536,h:110},
+  {id:"git", label:"git network", cidr:"isolated subnet · HTTPS and mail relay out", x:200,y:730,w:300,h:92},
 ];
 // modules
 const N = [
@@ -251,10 +248,9 @@ const N = [
   {id:"bitwarden", t:"Bitwarden", s:"break-glass copies", x:16, y:470, w:160, h:52, ext:1, z:"Cloud", what:"Holds every human secret (passwords, recovery key, 2FA emergency codes). You type secrets from here into the vault prompts.", addr:"internal", login:"service login", upd:"-", bak:"-"},
   {id:"internet", t:"Internet", s:"DNS upstreams · metadata", x:1074, y:60, w:150, h:52, ext:1, z:"Internet", what:"Upstream DNS for AdGuard, app metadata, Debian mirrors.", addr:"-", login:"-", upd:"-", bak:"-"},
   {id:"registries", t:"Image registries", s:"Docker Hub · ghcr · lscr", x:1074, y:140, w:150, h:52, ext:1, z:"Internet", what:"Source of container images. Pulled by digest only.", addr:"-", login:"-", upd:"-", bak:"-"},
+  {id:"portfolio", t:"Public portfolio", s:"static edge host", x:1074, y:230, w:150, h:52, ext:1, z:"Internet", what:"The public CV site: static files on a static edge host. It runs nothing on the homelab and no router port serves it.", addr:"internal", login:"-", upd:"-", bak:"partial"},
   {id:"pcbackup", t:"rest-server (PC)", s:"", x:1074, y:430, w:150, h:52, ext:1, z:"LAN", what:"Backup repository A (append-only restic rest-server on the PC).", addr:"internal", login:"service login", upd:"PC", bak:"partial"},
   {id:"lacie", t:"LaCie disk", s:"repository B (mirror)", x:1074, y:510, w:150, h:52, ext:1, z:"LAN", what:"Mirror of repository A, made by the PC timer when the disk is connected.", addr:"internal", login:"-", upd:"-", bak:"-"},
-  {id:"proton", t:"Proton VPN", s:"WireGuard · NAT-PMP", x:1074, y:798, w:150, h:52, ext:1, z:"Internet", what:"VPN exit for all torrent and indexer traffic. Port forwarding via NAT-PMP.", addr:"-", login:"service login", upd:"-", bak:"-"},
-  {id:"trackers", t:"Indexers / trackers", s:"public + private", x:1074, y:878, w:150, h:52, ext:1, z:"Internet", what:"Reached only through Proton VPN (Prowlarr and qBittorrent live in the gluetun network namespace).", addr:"-", login:"service login", upd:"-", bak:"-"},
   {id:"tailscale", t:"Tailscale", s:"", x:212, y:62, w:108, h:48, z:"Host layer", what:"Remote access. AdGuard is the global tailnet nameserver (Override local DNS).", addr:"internal", login:"service login", upd:"apt", bak:"partial"},
   {id:"firewall", t:"Firewall", s:"ufw · nft egress · bouncer", x:328, y:62, w:130, h:48, z:"Host layer", what:"Inbound firewall, container egress rules and a bouncer that bans hostile IP addresses.", addr:"-", login:"-", upd:"apt", bak:"partial"},
   {id:"cockpit", t:"Cockpit", s:"", x:466, y:62, w:112, h:48, z:"Host layer", what:"Server admin: services, updates, journal, storage, reboot, terminal.", addr:"internal", login:"service login", upd:"apt", bak:"partial"},
@@ -274,46 +270,31 @@ const N = [
   {id:"jellyfin", t:"Jellyfin", s:"iGPU", x:212, y:480, w:126, h:52, z:"media", what:"Media server (movies, tv, tv-asian, anime, animation, music, photos). Intel iGPU transcoding.", addr:"internal", login:"service login", upd:"auto", bak:"partial"},
   {id:"kavita", t:"Kavita", s:"", x:350, y:480, w:126, h:52, z:"media", what:"Books and comics reader (OPDS for e-reader apps). Library read-only.", addr:"internal", login:"service login", upd:"auto", bak:"yes"},
   {id:"audiobookshelf", t:"Audiobookshelf", s:"", x:488, y:480, w:140, h:52, z:"media", what:"Audiobooks and podcasts, with mobile apps.", addr:"internal", login:"service login", upd:"auto", bak:"partial"},
-  {id:"medialib", t:"/srv/media", s:"hardlinks · NVMe (HDD later)", x:764, y:480, w:264, h:52, z:"media", what:"Library folders. Imports are hardlinks, so qBittorrent keeps seeding the original files.", addr:"internal", login:"-", upd:"-", bak:"partial"},
-  {id:"seerr", t:"Seerr", s:"", x:212, y:604, w:126, h:50, z:"arr", what:"Requests. Routes series to tv / tv-asian / anime / animation by override rules.", addr:"internal", login:"service login", upd:"auto", bak:"yes"},
-  {id:"sonarr", t:"Sonarr", s:"", x:350, y:604, w:126, h:50, z:"arr", what:"Series automation. Hardlink imports.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
-  {id:"radarr", t:"Radarr", s:"", x:488, y:604, w:126, h:50, z:"arr", what:"Movie automation. Hardlink imports.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
-  {id:"lidarr", t:"Lidarr", s:"", x:626, y:604, w:126, h:50, z:"arr", what:"Music automation. Also on the media network: tells Jellyfin to update after import.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
-  {id:"bazarr", t:"Bazarr", s:"", x:764, y:604, w:126, h:50, z:"arr", what:"Subtitles for Sonarr and Radarr.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
-  {id:"arr4k", t:"Radarr / Sonarr 4K", s:"off", x:902, y:604, w:126, h:50, z:"arr", off:1, what:"Prepared, not enabled. Activate after the HDD is installed.", addr:"internal", login:"-", upd:"auto", bak:"yes"},
-  {id:"recyclarr", t:"Recyclarr", s:"TRaSH", x:212, y:684, w:126, h:50, z:"arr", what:"Syncs TRaSH quality profiles and custom formats into Sonarr/Radarr.", addr:"-", login:"-", upd:"auto", bak:"yes"},
-  {id:"unpackerr", t:"Unpackerr", s:"", x:350, y:684, w:126, h:50, z:"arr", what:"Extracts archived releases for import.", addr:"-", login:"-", upd:"auto", bak:"yes"},
-  {id:"qbitmanage", t:"qbit_manage", s:"seed rules", x:488, y:684, w:126, h:50, z:"arr", what:"Tags and seeding rules: seed indefinitely, at least 5-6x.", addr:"-", login:"-", upd:"auto", bak:"yes"},
-  {id:"crossseed", t:"cross-seed", s:"", x:626, y:684, w:126, h:50, z:"arr", what:"Finds the same releases on other trackers and seeds them too.", addr:"-", login:"-", upd:"auto", bak:"yes"},
-  {id:"gluetun", t:"gluetun", s:"Proton WireGuard · kill switch", x:212, y:818, w:250, h:56, z:"vpn", what:"VPN client. Owns the network namespace of qBittorrent and Prowlarr.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
-  {id:"qbittorrent", t:"qBittorrent", s:"in gluetun", x:478, y:818, w:150, h:56, z:"vpn", what:"Torrent client. Listens on the NAT-PMP forwarded port.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
-  {id:"prowlarr", t:"Prowlarr", s:"in gluetun", x:644, y:818, w:150, h:56, z:"vpn", what:"Indexer manager. Searches go out through the VPN.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
   {id:"kanidm", t:"Kanidm", s:"users", x:764, y:326, w:126, h:52, z:"ops", what:"User directory: groups admins, family, guests; guest expiry dates. LDAPS for Authelia and Jellyfin (read-only service accounts).", addr:"internal", login:"service login", upd:"report", bak:"yes"},
   {id:"victoriametrics", t:"VictoriaMetrics", s:"1 year", x:626, y:326, w:126, h:52, z:"ops", what:"Metrics store, 1-year retention. Fed by Vector (remote write).", addr:"internal", login:"service login", upd:"auto", bak:"no"},
-  {id:"qbxexporter", t:"qBittorrent exporter", s:"in gluetun", x:810, y:818, w:170, h:56, z:"vpn", what:"Exports transfer, ratio and per-torrent metrics. Tracker URLs disabled (they contain passkeys).", addr:"internal", login:"-", upd:"auto", bak:"-"},
-  {id:"vaultwarden", t:"Vaultwarden", s:"", x:212, y:962, w:180, h:46, z:"vault", what:"Password manager (Bitwarden apps). Own login + 2FA (apps cannot pass SSO).", addr:"internal", login:"service login", upd:"report", bak:"yes"},
-  {id:"stalwart", t:"Stalwart mail", s:"", x:212, y:1020, w:180, h:46, z:"vault", what:"Internal mail server with calendars and contacts (CalDAV and CardDAV).", addr:"internal", login:"service login", upd:"report", bak:"yes"},
-  {id:"affine", t:"AFFiNE", s:"", x:526, y:1096, w:150, h:56, z:"notes", what:"Notes, documents and whiteboards. Local accounts (no SSO: the app cannot trust the homelab CA); the admin creates accounts or invites by mail.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
-  {id:"affinedb", t:"PostgreSQL", s:"notes-db", x:690, y:1096, w:150, h:56, z:"notes", what:"PostgreSQL 16 + pgvector for AFFiNE. Password from the vault (file).", addr:"internal", login:"-", upd:"report", bak:"yes"},
-  {id:"affineredis", t:"Redis", s:"notes-redis", x:854, y:1096, w:150, h:56, z:"notes", what:"Cache and queues for AFFiNE. No persistence.", addr:"internal", login:"-", upd:"auto", bak:"-"},
-  {id:"gitea", t:"Gitea", s:"", x:212, y:1134, w:176, h:44, z:"git", what:"Local Git hub.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
-  {id:"seafile", t:"Seafile", s:"", x:526, y:972, w:150, h:56, z:"files", what:"Personal files. Encrypted libraries: the library password never stays on the server.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
-  {id:"seafiledb", t:"MariaDB", s:"seafile-db", x:690, y:972, w:150, h:56, z:"files", what:"Database for Seafile. Root password from the vault (file), not reachable from the LAN.", addr:"internal", login:"-", upd:"report", bak:"yes"},
-  {id:"seafileredis", t:"Redis", s:"seafile-redis", x:854, y:972, w:150, h:56, z:"files", what:"Cache for Seafile. No persistence.", addr:"internal", login:"-", upd:"auto", bak:"-"},
+  {id:"vaultwarden", t:"Vaultwarden", s:"", x:212, y:594, w:180, h:46, z:"vault", what:"Password manager (Bitwarden apps). Own login + 2FA (apps cannot pass SSO).", addr:"internal", login:"service login", upd:"report", bak:"yes"},
+  {id:"stalwart", t:"Stalwart mail", s:"", x:212, y:652, w:180, h:46, z:"vault", what:"Internal mail server with calendars and contacts (CalDAV and CardDAV).", addr:"internal", login:"service login", upd:"report", bak:"yes"},
+  {id:"affine", t:"AFFiNE", s:"", x:526, y:728, w:150, h:56, z:"notes", what:"Notes, documents and whiteboards. Local accounts (no SSO: the app cannot trust the homelab CA); the admin creates accounts or invites by mail.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
+  {id:"affinedb", t:"PostgreSQL", s:"notes-db", x:690, y:728, w:150, h:56, z:"notes", what:"PostgreSQL 16 + pgvector for AFFiNE. Password from the vault (file).", addr:"internal", login:"-", upd:"report", bak:"yes"},
+  {id:"affineredis", t:"Redis", s:"notes-redis", x:854, y:728, w:150, h:56, z:"notes", what:"Cache and queues for AFFiNE. No persistence.", addr:"internal", login:"-", upd:"auto", bak:"-"},
+  {id:"gitea", t:"Gitea", s:"", x:212, y:766, w:176, h:44, z:"git", what:"Local Git hub.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
+  {id:"seafile", t:"Seafile", s:"", x:526, y:604, w:150, h:56, z:"files", what:"Personal files. Encrypted libraries: the library password never stays on the server.", addr:"internal", login:"service login", upd:"report", bak:"yes"},
+  {id:"seafiledb", t:"MariaDB", s:"seafile-db", x:690, y:604, w:150, h:56, z:"files", what:"Database for Seafile. Root password from the vault (file), not reachable from the LAN.", addr:"internal", login:"-", upd:"report", bak:"yes"},
+  {id:"seafileredis", t:"Redis", s:"seafile-redis", x:854, y:604, w:150, h:56, z:"files", what:"Cache for Seafile. No persistence.", addr:"internal", login:"-", upd:"auto", bak:"-"},
+  {id:"automation", t:"Media automation", s:"requests · library upkeep", x:764, y:480, w:264, h:52, z:"media", what:"Automates requests, library upkeep and subtitles for the media server.", addr:"internal", login:"SSO", sso:1, upd:"auto", bak:"yes"},
 ];
 const FLOWS = [
-  {id:"web", name:"Web access", c:"--f-web", edges:[["pc","caddy"],["tv","caddy"],["caddy","authelia"],["caddy","homepage"],["caddy","grafana"],["caddy","jellyfin"],["caddy","kavita"],["caddy","audiobookshelf"],["caddy","seerr"],["caddy","sonarr"],["caddy","gluetun"],["caddy","cockpit"],["caddy","vaultwarden"],["caddy","seafile"],["caddy","affine"],["caddy","gitea"],["affine","affinedb"],["affine","affineredis"],["seafile","seafiledb"],["seafile","seafileredis"]], steps:["Browser asks AdGuard for an internal name and gets the LAN address.", "Caddy accepts only LAN/Tailscale clients, checks CrowdSec bans and the AppSec WAF.", "For SSO sites Caddy asks Authelia; without a session you go to the SSO login (password + TOTP).", "Caddy forwards to the app on an internal address (published container port)."]},
+  {id:"web", name:"Web access", c:"--f-web", edges:[["pc","caddy"],["tv","caddy"],["caddy","authelia"],["caddy","homepage"],["caddy","grafana"],["caddy","jellyfin"],["caddy","kavita"],["caddy","audiobookshelf"],["caddy","cockpit"],["caddy","vaultwarden"],["caddy","seafile"],["caddy","affine"],["caddy","gitea"],["affine","affinedb"],["affine","affineredis"],["seafile","seafiledb"],["seafile","seafileredis"]], steps:["Browser asks AdGuard for an internal name and gets the LAN address.", "Caddy accepts only LAN/Tailscale clients, checks CrowdSec bans and the AppSec WAF.", "For SSO sites Caddy asks Authelia; without a session you go to the SSO login (password + TOTP).", "Caddy forwards to the app on an internal address (published container port)."]},
   {id:"remote", name:"Remote access", c:"--f-remote", edges:[["phone","tailscale"],["tailscale","adguard"],["tailscale","caddy"],["ntfy","phone"]], steps:["Phone joins the tailnet (Tailscale).", "AdGuard (global nameserver) answers with the Tailscale address.", "Same Caddy, same SSO and WAF as at home.", "ntfy pushes alerts to the phone."]},
   {id:"dns", name:"DNS", c:"--f-dns", edges:[["pc","adguard"],["tv","adguard"],["adguard","internet"]], steps:["Orbi DHCP gives an internal address as DNS.", "AdGuard blocks ads/trackers; split horizon for an internal name.", "Other names go to the upstream resolvers."]},
-  {id:"dl", name:"Downloads", c:"--f-dl", edges:[["seerr","sonarr"],["seerr","radarr"],["sonarr","prowlarr"],["radarr","prowlarr"],["prowlarr","gluetun"],["sonarr","qbittorrent"],["radarr","qbittorrent"],["qbittorrent","gluetun"],["gluetun","proton"],["proton","trackers"],["unpackerr","qbittorrent"],["qbitmanage","qbittorrent"],["crossseed","qbittorrent"],["sonarr","medialib"],["radarr","medialib"],["medialib","jellyfin"],["sonarr","jellyfin"],["radarr","jellyfin"],["bazarr","sonarr"],["bazarr","radarr"],["lidarr","prowlarr"],["lidarr","qbittorrent"],["lidarr","medialib"],["lidarr","jellyfin"],["recyclarr","sonarr"],["recyclarr","radarr"]], steps:["You request a title in Seerr; rules pick the right library.", "Sonarr/Radarr (and Lidarr for music, added by hand: Seerr has no music) search through Prowlarr, which sits in the VPN namespace.", "qBittorrent downloads through gluetun → Proton (kill switch, forwarded port).", "Import by hardlink into /srv/media; seeding continues (qbit_manage, cross-seed).", "Sonarr/Radarr/Lidarr tell Jellyfin to update the library (media network). Bazarr fetches subtitles.", "First item in an empty library: Jellyfin skips empty folders; run one library scan.", "Every night Recyclarr copies the TRaSH quality profiles and custom formats into Sonarr and Radarr (Lidarr is not supported by Recyclarr)."]},
   {id:"logs", name:"Logs & security", c:"--f-logs", edges:[["caddy","vector"],["authelia","vector"],["vector","victorialogs"],["victorialogs","grafana"],["caddy","crowdsec"],["authelia","crowdsec"],["crowdsec","firewall"],["gatus","caddy"],["timers","gatus"],["gatus","ntfy"]], steps:["Vector collects journald, Caddy, audit, rkhunter, AIDE; redacts secrets.", "VictoriaLogs keeps 30 days; search in Grafana."]},
-  {id:"metrics", name:"Metrics", c:"--f-metrics", edges:[["caddy","vector"],["authelia","vector"],["crowdsec","vector"],["gatus","vector"],["qbxexporter","vector"],["sonarr","vector"],["radarr","vector"],["prowlarr","vector"],["vector","victoriametrics"],["victoriametrics","grafana"]], steps:["node_exporter (host) and the apps expose metrics on an internal address only.", "Vector scrapes them every 30 s, reads per-container CPU/memory from cgroups and asks Sonarr/Radarr/Prowlarr for queue, missing, library size and indexer stats.", "VictoriaMetrics keeps one year (not in the backup).", "Grafana dashboards: Overview, Resources, Web, Security, Availability, DNS, Media."]},
+  {id:"metrics", name:"Metrics", c:"--f-metrics", edges:[["caddy","vector"],["authelia","vector"],["crowdsec","vector"],["gatus","vector"],["vector","victoriametrics"],["victoriametrics","grafana"]], steps:["node_exporter (host) and the apps expose metrics on an internal address only.", "Vector scrapes them every 30 s and reads per-container CPU and memory from cgroups.", "VictoriaMetrics keeps one year (not in the backup).", "Grafana dashboards: Overview, Resources, Web, Security, Availability, DNS, Media."]},
   {id:"idm", name:"Users & SSO", c:"--f-idm", edges:[["kanidm","authelia"],["jellyfin","kanidm"],["caddy","authelia"],["seafile","caddy"],["kavita","caddy"],["audiobookshelf","caddy"],["phone","caddy"],["pc","caddy"]], steps:["Admin creates a user in Kanidm and adds a group: admins, family or guests; guests get an expiry date.", "Authelia reads users and groups from Kanidm over LDAPS: admins reach the admin UIs with TOTP; family and guests are refused there.", "Seafile, Kavita and Audiobookshelf use single sign-on through Authelia (OIDC): admins and family allowed, guests denied."]},
   {id:"mail", name:"Mail", c:"--f-mail", edges:[["authelia","stalwart"],["vaultwarden","stalwart"],["seafile","stalwart"],["affine","stalwart"],["gitea","stalwart"],["stalwart","kanidm"],["stalwart","pc"],["stalwart","phone"]], steps:["Authelia, Vaultwarden and Seafile log in to the relay (an internal address, STARTTLS) with their own Kanidm identity (group mail-relay).", "Stalwart accepts only internal recipients (the internal domain); each app may send only as its own address.", "Mail lands in the user's mailbox (Kanidm admins/family); clients read it over IMAPS on LAN or Tailscale."]},
   {id:"iac", name:"Host as code", c:"--f-iac", edges:[["ansible","firewall"],["ansible","timers"]], steps:["Ansible runs on the PC and reads the repository on the host (single source of truth).", "It installs about 185 files (scripts, units, quadlets, firewall rules, system settings), packages and enabled units, and only runs daemon-reload.", "It never restarts a container or the firewall and never touches a secret value.", "Check mode shows any difference between the repository and the host; verify.yml checks health, firewall, vault names and program checksums."]},
   {id:"backup", name:"Backups", c:"--f-backup", edges:[["backup","pcbackup"],["pcbackup","lacie"],["vault","backup"],["vaultwarden","backup"],["seafile","backup"],["seafiledb","backup"]], steps:["Snapper snapshot of /srv (read-only bind).", "restic sends appdata, the config repository, /etc, photos, music, books to the PC rest-server (append-only).", "The PC mirrors repository A to the LaCie disk.", "Restore from the restic repository or a snapper snapshot."]},
   {id:"upd", name:"Updates", c:"--f-upd", edges:[["timers","registries"],["timers","ntfy"],["internet","firewall"]], steps:["Every Sunday the update job reads the list of tracked images.", "Eligible: 14 days for a new version, 3 for a rebuild, no major jump, no new CRITICAL.", "Snapshot, swap digest, restart, health gate, automatic rollback.", "Report to ntfy. Core services wait for your approval. Debian security updates run daily."]},
-  {id:"sec", name:"Secrets", c:"--f-sec", edges:[["bitwarden","vault"],["vault","authelia"],["vault","grafana"],["vault","gluetun"],["vault","qbittorrent"],["vault","homepage"],["vault","backup"]], steps:["You type a secret only at a vault prompt in your own terminal.", "systemd-creds encrypts it (system scope bound to TPM PCR 7).", "A credential helper decrypts it to tmpfs when a service starts; files are mounted read-only.", "Only names are listed in an inventory; values never appear on a command line or in chat."]},
+  {id:"sec", name:"Secrets", c:"--f-sec", edges:[["bitwarden","vault"],["vault","authelia"],["vault","grafana"],["vault","homepage"],["vault","backup"]], steps:["You type a secret only at a vault prompt in your own terminal.", "systemd-creds encrypts it (system scope bound to TPM PCR 7).", "A credential helper decrypts it to tmpfs when a service starts; files are mounted read-only.", "Only names are listed in an inventory; values never appear on a command line or in chat."]},
 ];
 const byId = Object.fromEntries(N.map(n=>[n.id,n]));
 const svg = document.getElementById("map"), NS="http://www.w3.org/2000/svg";
@@ -326,7 +307,7 @@ const dashOf = f => DASH[FLOWS.indexOf(f) % DASH.length];
 
 // building outline: every zone is on the laptop
 const defs = el("defs",{});
-el("rect",{x:190,y:16,width:870,height:1184,class:"bldg"});
+el("rect",{x:190,y:16,width:870,height:816,class:"bldg"});
 el("text",{x:204,y:34,class:"bldg-label"}).textContent="laptop · Lenovo Legion Y540 · LUKS2 + TPM2 · Secure Boot";
 const mark = el("marker",{id:"arrow",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},defs);
 el("path",{d:"M0,0 L10,5 L0,10 z",style:"fill:var(--route)"},mark);
@@ -455,10 +436,10 @@ function bindClose(){ const c=document.getElementById("close"); if(c) c.addEvent
 function reset(){ clearState(); press("all"); setState("overview");
   const count=N.filter(n=>!n.ext&&!["firewall","vault","timers","backup","medialib","tailscale","cockpit","vector"].includes(n.id)).length;
   side.innerHTML=`<h2>What runs where</h2>
-  <p>One laptop runs ${count} containerized modules in five isolated networks, behind one entry point (Caddy) and one DNS server (AdGuard).</p>
+  <p>One laptop runs a set of containerized modules in isolated networks, behind one entry point (Caddy) and one DNS server (AdGuard).</p>
   <dl><dt>Inbound</dt><dd>only 53 (DNS) and 443 (Caddy) on the LAN; Tailscale for remote</dd>
   <dt>Logins</dt><dd>SSO + TOTP for admin UIs; own logins for TV/phone apps</dd>
-  <dt>VPN</dt><dd>all torrent and indexer traffic via Proton (gluetun)</dd>
+  <dt>Egress</dt><dd>firewall rules limit what each network can send out</dd>
   <dt>Copies</dt><dd>snapper hourly · restic nightly → PC → LaCie</dd>
   <dt>Updates</dt><dd>guarded weekly, automatic rollback</dd></dl>
   <p class="hint">Select a flow above, or click a module on the plan.</p>`; }

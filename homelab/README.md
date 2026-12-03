@@ -1,6 +1,6 @@
 # Homelab overview
 
-This page gives a short, public view of the `shivermetimbers` homelab. It shows the design. It does not show addresses, accounts, secret names or operating detail.
+This page gives a short, public view of a private homelab. It shows the design. It does not show addresses, accounts, secret names or operating detail.
 
 Open `homelab-map.html` in a browser to see the interactive plan. Select a module or a flow to see how the parts connect.
 
@@ -17,7 +17,7 @@ Open `homelab-map.html` in a browser to see the interactive plan. Select a modul
 ## Layers
 
 1. **Isolation.** Each group of services has its own network. A service can talk only to the services it needs.
-2. **Egress control.** Firewall rules limit what each network can send out. The download network can use only the VPN.
+2. **Egress control.** Firewall rules limit what each network can send out.
 3. **Single entry point.** A reverse proxy handles all web traffic. It accepts only local and Tailscale clients.
 4. **Active defence.** A web application firewall and a ban engine read the proxy logs and block hostile clients.
 5. **Single sign-on.** Admin pages need a password and a one-time code. Groups decide who can use which application.
